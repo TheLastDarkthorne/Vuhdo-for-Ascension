@@ -4,7 +4,9 @@ New:
 -- Shield absorbs on the health bar. The shield fills the missing health; a thin marker at the
    end of the bar shows a shield bigger than the missing health. Needs a client that reports
    absorb amounts, such as the Conquest of Azeroth client. Turn it on or off and pick its color in
-   General > Incoming; pick its texture or a color bouquet in General > Indicators > Absorb Bar.
+   General > Incoming > Absorbs; tick Overlay there to lay bigger shields over the health bar at
+   their real size, also at full health. Pick its texture or a color
+   bouquet in General > Indicators > Absorb Bar.
 -- Buffs > Custom: track your own buffs by spell name, spell ID or by dragging the spell from your
    spellbook. Choose who to watch it on (yourself, group members or one player), then turn it on
    and fine-tune it under Buffs > Config, for example to watch only your own group or the tanks.
@@ -38,6 +40,7 @@ Bugfixes:
 -- Inspecting reads the build the same way the client's inspect window does.
 -- Panels listing damage roles get the Support group once, so supports keep a bar.
 -- The role icon on the bars shows Support instead of damage.
+-- The marker for shields bigger than the missing health could end up hidden behind the health bar.
 -- When no panel lists the Support group, supports show in the Ranged DPS group.
 -- The Panel Wizard's Roles layout includes the Support group on the Conquest of Azeroth client.
 -- New command: /vd specs lists what role detection knows about your group.
