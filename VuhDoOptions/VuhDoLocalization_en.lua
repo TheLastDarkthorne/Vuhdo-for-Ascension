@@ -1125,7 +1125,9 @@ VUHDO_I18N_TT_521 = "Sorts players by role: tanks, healers, supports, then melee
 -- Absorbs
 VUHDO_I18N_SHOW_ABSORB = "Absorbs";
 VUHDO_I18N_ABSORB_COLOR = "Absorb";
+VUHDO_I18N_ABSORB_OVERLAY = "Overlay";
 VUHDO_I18N_TT_ABSORB = "Shows shields (absorbs) on the health bar. Needs a client that reports absorb amounts, such as the Conquest of Azeroth client.";
+VUHDO_I18N_TT_ABSORB_OVERLAY = "Lays the part of a shield that is bigger than the missing health over the health bar, so you see the size of the shield at full health too. When off, a thin marker at the end of the bar shows it.";
 VUHDO_I18N_TT_ABSORB_COLOR = "Color of the absorb bar. A bouquet set for the Absorb Bar indicator overrides it.";
 
 -- Custom buffs

@@ -46,6 +46,7 @@ local twipe = table.wipe;
 local _ = _;
 local sIsOverhealText;
 local sIsAggroText;
+local sIsAbsorbOverlay;
 
 function VUHDO_customHealthInitBurst()
 	-- variables
@@ -83,6 +84,7 @@ function VUHDO_customHealthInitBurst()
 	-- statics
 	sIsOverhealText = VUHDO_CONFIG["SHOW_TEXT_OVERHEAL"]
 	sIsAggroText = VUHDO_CONFIG["THREAT"]["AGGRO_USE_TEXT"];
+	sIsAbsorbOverlay = VUHDO_CONFIG["SHOW_ABSORB_OVERLAY"];
 
 	-- custom
 	twipe(VUHDO_NAME_TEXTS);
@@ -249,6 +251,9 @@ local function _VUHDO_updateAbsorb(aUnit)
 	tAmountAbsorb = VUHDO_getUnitAbsorbs(aUnit);
 	if (tAmountAbsorb > 0 and tInfo["connected"] and not tInfo["dead"] and tInfo["healthmax"] > 0) then
 		tHealthPercent = 100 * tInfo["health"] / tInfo["healthmax"];
+		if (tHealthPercent > 100) then
+			tHealthPercent = 100;
+		end
 		tAbsorbPercent = 100 * tAmountAbsorb / tInfo["healthmax"];
 	else
 		tAbsorbPercent = 0;
@@ -263,9 +268,15 @@ local function _VUHDO_updateAbsorb(aUnit)
 			tAbsorbBar:SetValueRange(tHealthPercent, tHealthPercent + tAbsorbPercent);
 			VUHDO_setStatusBarColor(tAbsorbBar, tAbsorbColor);
 
-			-- Mark the full end of the bar when the shield is bigger than the missing health
 			tOvershieldBar = VUHDO_getHealthBar(tButton, 18);
-			if (tHealthPercent + tAbsorbPercent > 100) then
+			if (tHealthPercent + tAbsorbPercent <= 100) then
+				tOvershieldBar:SetValueRange(0, 0);
+			elseif (sIsAbsorbOverlay) then
+				-- Lay the part that doesn't fit the missing health over the health
+				tOvershieldBar:SetValueRange(100 - tAbsorbPercent, tHealthPercent);
+				VUHDO_setStatusBarColor(tOvershieldBar, tAbsorbColor);
+			else
+				-- Mark the full end of the bar when the shield is bigger than the missing health
 				if ((tOvershieldBar["txOrient"] or 1) <= 2) then
 					tBarLength = tOvershieldBar:GetWidth();
 				else
@@ -280,8 +291,6 @@ local function _VUHDO_updateAbsorb(aUnit)
 
 				tOvershieldBar:SetValueRange(100 - tMarkPercent, 100);
 				tOvershieldBar:SetStatusBarColor(tAbsorbColor["R"], tAbsorbColor["G"], tAbsorbColor["B"], 1);
-			else
-				tOvershieldBar:SetValueRange(0, 0);
 			end
 		end
 	else

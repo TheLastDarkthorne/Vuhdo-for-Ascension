@@ -620,6 +620,7 @@ local VUHDO_DEFAULT_CONFIG = {
 	["MAX_EMERGENCIES"] = 5,
 	["SHOW_INCOMING"] = true,
 	["SHOW_ABSORB"] = true,
+	["SHOW_ABSORB_OVERLAY"] = false,
 	["SHOW_OVERHEAL"] = true,
 	["SHOW_OWN_INCOMING"] = true,
 	["SHOW_TEXT_OVERHEAL"] = true,

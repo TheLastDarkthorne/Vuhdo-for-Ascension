@@ -3,7 +3,7 @@
     <Frames>
       <Frame name="$parentIncomingPanel" inherits="VuhDoPanelTemplate">
         <Size>
-          <AbsDimension x="244" y="150" />
+          <AbsDimension x="244" y="112" />
         </Size>
         <Anchors>
           <Anchor point="TOPLEFT">
@@ -78,11 +78,45 @@
       			</Scripts>
           </CheckButton>
 
-          <CheckButton name="$parentAbsorbCheckButton" text="VUHDO_I18N_SHOW_ABSORB" inherits="VuhDoCheckButtonTemplate">
+          <Frame name="$parentTitleLabel" inherits="VuhDoLabelFrameTemplate">
+            <Size>
+              <AbsDimension x="100" y="18" />
+            </Size>
             <Anchors>
               <Anchor point="TOPLEFT">
                 <Offset>
-                  <AbsDimension x="13" y="-107" />
+                  <AbsDimension x="13" y="-7" />
+                </Offset>
+              </Anchor>
+            </Anchors>
+            <Layers>
+              <Layer>
+                <FontString name="$parentLabel" text="VUHDO_I18N_SHOW_INC" inherits="VuDoDefaultTitleFontTemplate">
+                </FontString>
+              </Layer>
+            </Layers>
+          </Frame>
+        </Frames>
+      </Frame>
+
+      <Frame name="$parentAbsorbPanel" inherits="VuhDoPanelTemplate">
+        <Size>
+          <AbsDimension x="244" y="112" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="274" y="-26" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Frames>
+
+          <CheckButton name="$parentAbsorbCheckButton" text="VUHDO_I18N_ENABLE" inherits="VuhDoCheckButtonTemplate">
+            <Anchors>
+              <Anchor point="TOPLEFT">
+                <Offset>
+                  <AbsDimension x="13" y="-31" />
                 </Offset>
               </Anchor>
             </Anchors>
@@ -98,7 +132,7 @@
             <Anchors>
               <Anchor point="TOPLEFT">
                 <Offset>
-                  <AbsDimension x="133" y="-107" />
+                  <AbsDimension x="133" y="-31" />
                 </Offset>
               </Anchor>
             </Anchors>
@@ -110,6 +144,22 @@
 			      	</OnLoad>
       			</Scripts>
           </Frame>
+
+          <CheckButton name="$parentOverlayCheckButton" text="VUHDO_I18N_ABSORB_OVERLAY" inherits="VuhDoCheckButtonTemplate">
+            <Anchors>
+              <Anchor point="TOPLEFT">
+                <Offset>
+                  <AbsDimension x="13" y="-69" />
+                </Offset>
+              </Anchor>
+            </Anchors>
+			      <Scripts>
+			      	<OnLoad>
+			      		VUHDO_lnfSetModel(self, "VUHDO_CONFIG.SHOW_ABSORB_OVERLAY");
+			      		VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT_ABSORB_OVERLAY);
+			      	</OnLoad>
+      			</Scripts>
+          </CheckButton>
 
           <Frame name="$parentTitleLabel" inherits="VuhDoLabelFrameTemplate">
             <Size>
@@ -124,7 +174,7 @@
             </Anchors>
             <Layers>
               <Layer>
-                <FontString name="$parentLabel" text="VUHDO_I18N_SHOW_INC" inherits="VuDoDefaultTitleFontTemplate">
+                <FontString name="$parentLabel" text="VUHDO_I18N_SHOW_ABSORB" inherits="VuDoDefaultTitleFontTemplate">
                 </FontString>
               </Layer>
             </Layers>

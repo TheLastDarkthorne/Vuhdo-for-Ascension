@@ -394,11 +394,20 @@ local function VUHDO_initAbsorbBar()
 	tOvershieldBar = VUHDO_getHealthBar(sButton, 18);
 
 	VUHDO_setLlcStatusBarTexture(tAbsorbBar, VUHDO_INDICATOR_CONFIG["CUSTOM"]["ABSORB_BAR"]["TEXTURE"]);
-	tOvershieldBar:SetStatusBarTexture("Interface\\Buttons\\WHITE8X8");
+	if (VUHDO_CONFIG["SHOW_ABSORB_OVERLAY"]) then
+		VUHDO_setLlcStatusBarTexture(tOvershieldBar, VUHDO_INDICATOR_CONFIG["CUSTOM"]["ABSORB_BAR"]["TEXTURE"]);
+	else
+		tOvershieldBar:SetStatusBarTexture("Interface\\Buttons\\WHITE8X8");
+	end
 
 	-- Keep absorbs underneath the health texture, the overshield marker on top of it
 	tAbsorbBar:SetFrameLevel(VUHDO_getHealthBar(sButton, 6):GetFrameLevel());
 	tOvershieldBar:SetFrameLevel(VUHDO_getHealthBar(sButton, 1):GetFrameLevel());
+
+	-- The client draws textures sharing a frame level and layer in no fixed order.
+	-- BORDER is below the absorb bars' ARTWORK, the icons on the health bar are above it in OVERLAY.
+	VUHDO_getHealthBar(sButton, 6)["texture"]:SetDrawLayer("BORDER");
+	VUHDO_getHealthBar(sButton, 1)["texture"]:SetDrawLayer("BORDER");
 
 	tAbsorbBar:SetValueRange(0, 0);
 	tOvershieldBar:SetValueRange(0, 0);
