@@ -1,4 +1,4 @@
-Vuhdo for Conquest of Azeroth (unreleased)
+Vuhdo for Conquest of Azeroth version 3.3.0 - By TheLastDarkthorne
 
 New:
 -- Shield absorbs on the health bar. The shield fills the missing health; a thin marker at the
