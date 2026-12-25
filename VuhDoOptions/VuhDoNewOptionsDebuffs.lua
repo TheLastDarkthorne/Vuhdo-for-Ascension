@@ -5,6 +5,15 @@
 local function VUHDO_hideAllPanel()
 	VuhDoNewOptionsDebuffsStandard:Hide();
 	VuhDoNewOptionsDebuffsCustom:Hide();
+	VuhDoNewOptionsDebuffsTypes:Hide();
+end
+
+
+
+--
+function VUHDO_newOptionsDebuffsTypesClicked()
+	VUHDO_hideAllPanel();
+	VuhDoNewOptionsDebuffsTypes:Show();
 end
 
 

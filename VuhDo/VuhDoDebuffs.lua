@@ -76,7 +76,61 @@ local sIsUseDebuffIcon;
 local sIsMiBuColorsInFight;
 local sStdDebuffSound;
 
+local sIsSelectTypes = false;
+local sTypeRanks = { };
 
+
+
+--
+local VUHDO_DEBUFF_KINDS = {
+	["OTHER"] = VUHDO_DEBUFF_TYPE_NONE,
+	["POISON"] = VUHDO_DEBUFF_TYPE_POISON,
+	["DISEASE"] = VUHDO_DEBUFF_TYPE_DISEASE,
+	["MAGIC"] = VUHDO_DEBUFF_TYPE_MAGIC,
+	["CURSE"] = VUHDO_DEBUFF_TYPE_CURSE,
+	["CUSTOM"] = VUHDO_DEBUFF_TYPE_CUSTOM,
+};
+local VUHDO_DEFAULT_DEBUFF_PRIORITY = { "CUSTOM", "MAGIC", "CURSE", "POISON", "DISEASE", "OTHER" };
+
+
+
+-- The configured order of the debuff types, highest first. Repairs lists with missing or unknown entries.
+function VUHDO_getDebuffPriority()
+	local tConfig = VUHDO_GLOBAL["VUHDO_CONFIG"];
+	local tOrder, tSeen = { }, { };
+
+	for _, tList in ipairs({ tConfig["DEBUFF_PRIORITY"] or { }, VUHDO_DEFAULT_DEBUFF_PRIORITY }) do
+		for _, tKind in ipairs(tList) do
+			if (VUHDO_DEBUFF_KINDS[tKind] ~= nil and not tSeen[tKind]) then
+				tSeen[tKind] = true;
+				tinsert(tOrder, tKind);
+			end
+		end
+	end
+
+	tConfig["DEBUFF_PRIORITY"] = tOrder;
+	return tOrder;
+end
+
+
+
+-- Ranks the tracked types, 1 is the highest. Types not tracked have no rank.
+local function VUHDO_initDebuffTypeRanks()
+	local tConfig = VUHDO_GLOBAL["VUHDO_CONFIG"];
+	local tTracked = tConfig["DEBUFF_TRACK"] or { };
+
+	sIsSelectTypes = tConfig["DETECT_DEBUFFS_SELECT"];
+	twipe(sTypeRanks);
+	for tRank, tKind in ipairs(VUHDO_getDebuffPriority()) do
+		if ("CUSTOM" == tKind or tTracked[tKind]) then
+			sTypeRanks[VUHDO_DEBUFF_KINDS[tKind]] = tRank;
+		end
+	end
+end
+
+
+
+--
 function VUHDO_debuffsInitBurst()
 	VUHDO_CONFIG = VUHDO_GLOBAL["VUHDO_CONFIG"];
 	VUHDO_RAID = VUHDO_GLOBAL["VUHDO_RAID"];
@@ -98,6 +152,7 @@ function VUHDO_debuffsInitBurst()
 		[4] = VUHDO_PANEL_SETUP["BAR_COLORS"]["DEBUFF4"],
 		[6] = VUHDO_PANEL_SETUP["BAR_COLORS"]["DEBUFF6"],
 	};
+	VUHDO_initDebuffTypeRanks();
 end
 
 ----------------------------------------------------
@@ -262,6 +317,7 @@ local tAbility;
 local tDebuff;
 local tIsFear;
 local tChosen;
+local tTypeRank, tChosenRank;
 local tName, tRank, tIcon, tStacks, tType, tDuration, tExpiry,tUnitCaster,tIsStealable,tShouldConsolidate,tSpellId;
 function VUHDO_determineDebuff(aUnit, aClassName)
 	tInfo = VUHDO_RAID[aUnit];
@@ -305,6 +361,7 @@ function VUHDO_determineDebuff(aUnit, aClassName)
 	if (VUHDO_shouldScanUnit(aUnit)) then
 		tSoundDebuff = nil;
 		tIsStandardDebuff = false;
+		tChosenRank = 99;
 
 		for tCnt = 1, 255 do
 			tName, tRank, tIcon, tStacks, tType, tDuration, tExpiry,tUnitCaster,tIsStealable,tShouldConsolidate,tSpellId = UnitDebuff(aUnit, tCnt, false);
@@ -315,15 +372,18 @@ function VUHDO_determineDebuff(aUnit, aClassName)
 
 			-- Custom Debuff?
 			if ((VUHDO_CUSTOM_DEBUFF_LIST[tName] or tEmptyCustomDebuf)[1]) then
-				tChosen = 6; --VUHDO_DEBUFF_TYPE_CUSTOM
-				tDebuffName = tName;
+				if (not sIsSelectTypes or sTypeRanks[6] <= tChosenRank) then
+					tChosen = 6; --VUHDO_DEBUFF_TYPE_CUSTOM
+					tChosenRank = sTypeRanks[6];
+					tDebuffName = tName;
+				end
 				tSoundDebuff = tName;
 			end
 
 			tStacks = tStacks or 0;
 
 			if ((VUHDO_CUSTOM_DEBUFF_LIST[tName] or tEmptyCustomDebuf)[2]) then
-				tIconsSet[tName] = { tIcon, tExpiry, tStacks, true };
+				tIconsSet[tName] = { tIcon, tExpiry, tStacks, true, sTypeRanks[6], tCnt };
 				tSoundDebuff = tName;
 			end
 
@@ -333,7 +393,7 @@ function VUHDO_determineDebuff(aUnit, aClassName)
 				tAbility = next(tAbility) -- CHECK IF TABLE IS EMPTY
 			end
 			--- COA Workaround for Sun Cleric ---
-			if CROWD_CONTROL_DATA[tSpellId] then 
+			if CROWD_CONTROL_DATA and tSpellId and CROWD_CONTROL_DATA[tSpellId] then -- CoA client only
 				tIsFear = CROWD_CONTROL_DATA[tSpellId][2] == "CROWD_CONTROL_MECHANIC_FLEEING"
 				if tIsFear and VUHDO_PLAYER_CLASS == VUHDO_ID_SUNCLERIC then 
 					tAbility = VUHDO_SPELL_ID_BLIGHTBREAKER
@@ -343,7 +403,33 @@ function VUHDO_determineDebuff(aUnit, aClassName)
 			-- VUHDO_I18N_TT_060 = "Check this to have only debuffs shown which are removable by yourself. All debuffs will be shown otherwise.";
 			-- -> "Check this to have all debuffs shown, even ones not removable by yourself. Unchecked will still show ones you can remove.";
 			
-			if sShowDebuffs then 
+			if (sShowDebuffs and sIsSelectTypes) then
+				tTypeRank = sTypeRanks[tDebuff or 0]; -- VUHDO_DEBUFF_TYPE_NONE
+
+				if (tTypeRank ~= nil) then
+					if (sIsUseDebuffIcon and not VUHDO_DEBUFF_BLACKLIST[tName]) then
+						if (tIconsSet[tName] == nil or tTypeRank < tIconsSet[tName][5]) then
+							tIconsSet[tName] = { tIcon, tExpiry, tStacks, false, tTypeRank, tCnt };
+						end
+						tIsStandardDebuff = true;
+					end
+
+					if (tDebuff ~= nil) then
+						tRemaining = floor((tExpiry or 0) - GetTime());
+						tSchool = tAllSchools[tDebuff];
+						if ((tSchool[2] or 0) < tRemaining) then
+							tSchool[1], tSchool[2], tSchool[3], tSchool[4] = tIcon, tRemaining, tStacks, tDuration;
+						end
+
+						if (tTypeRank < tChosenRank and VUHDO_isDebuffRelevant(tName, aClassName)) then
+							tChosen = tDebuff;
+							tChosenRank = tTypeRank;
+							tDebuffName = "";
+							tChosenInfo[1], tChosenInfo[2], tChosenInfo[3], tChosenInfo[4] = tIcon, tRemaining, tStacks, tDuration;
+						end
+					end
+				end
+			elseif sShowDebuffs then
 				if ((sShowAllDebuffs or tAbility ~= nil) and tChosen ~= 6) then --VUHDO_DEBUFF_TYPE_CUSTOM
 					if (sIsUseDebuffIcon and not VUHDO_DEBUFF_BLACKLIST[tName]) then
 						tIconsSet[tName] = { tIcon, tExpiry, tStacks, false };
@@ -382,15 +468,18 @@ function VUHDO_determineDebuff(aUnit, aClassName)
 			end
 
 			if (tSetColor) then
-				tChosen = 6; --VUHDO_DEBUFF_TYPE_CUSTOM
-				tDebuffName = tName;
+				if (not sIsSelectTypes or sTypeRanks[6] <= tChosenRank) then
+					tChosen = 6; --VUHDO_DEBUFF_TYPE_CUSTOM
+					tChosenRank = sTypeRanks[6];
+					tDebuffName = tName;
+				end
 				tSoundDebuff = tName;
 			end
 
 			tStacks = tStacks or 0;
 
 			if (tSetIcon) then
-				tIconsSet[tName] = { tIcon, tExpiry, tStacks, true };
+				tIconsSet[tName] = { tIcon, tExpiry, tStacks, true, sTypeRanks[6], 255 + tCnt };
 				tSoundDebuff = tName;
 			end
 		end
@@ -399,7 +488,9 @@ function VUHDO_determineDebuff(aUnit, aClassName)
 		for tName, tDebuffInfo in pairs(tIconsSet) do
 			if (VUHDO_UNIT_CUSTOM_DEBUFFS[aUnit][tName] == nil) then
 				VUHDO_UNIT_CUSTOM_DEBUFFS[aUnit][tName] = { tDebuffInfo[2], tDebuffInfo[3] };
-				VUHDO_addDebuffIcon(aUnit, tDebuffInfo[1], tName, tDebuffInfo[2], tDebuffInfo[3], tDebuffInfo[4]);
+				if (not sIsSelectTypes) then
+					VUHDO_addDebuffIcon(aUnit, tDebuffInfo[1], tName, tDebuffInfo[2], tDebuffInfo[3], tDebuffInfo[4]);
+				end
 
 				if (not VUHDO_IS_CONFIG and VUHDO_MAY_DEBUFF_ANIM and tSoundDebuff ~= nil) then
 					if (sAllDebuffSettings[tSoundDebuff] ~= nil) then -- Spezieller custom debuff sound?
@@ -414,7 +505,9 @@ function VUHDO_determineDebuff(aUnit, aClassName)
 				or VUHDO_UNIT_CUSTOM_DEBUFFS[aUnit][tName][2] ~= tDebuffInfo[3]) then
 				twipe(VUHDO_UNIT_CUSTOM_DEBUFFS[aUnit][tName]);
 				VUHDO_UNIT_CUSTOM_DEBUFFS[aUnit][tName] = { tDebuffInfo[2], tDebuffInfo[3] };
-				VUHDO_updateDebuffIcon(aUnit, tDebuffInfo[1], tName, tDebuffInfo[2], tDebuffInfo[3]);
+				if (not sIsSelectTypes) then
+					VUHDO_updateDebuffIcon(aUnit, tDebuffInfo[1], tName, tDebuffInfo[2], tDebuffInfo[3]);
+				end
 			end
 		end
 
@@ -435,8 +528,14 @@ function VUHDO_determineDebuff(aUnit, aClassName)
 		if (tIconsSet[tName] == nil) then
 			twipe(VUHDO_UNIT_CUSTOM_DEBUFFS[aUnit][tName]);
 			VUHDO_UNIT_CUSTOM_DEBUFFS[aUnit][tName] = nil;
-			VUHDO_removeDebuffIcon(aUnit, tName);
+			if (not sIsSelectTypes) then
+				VUHDO_removeDebuffIcon(aUnit, tName);
+			end
 		end
+	end
+
+	if (sIsSelectTypes) then
+		VUHDO_setRankedDebuffIcons(aUnit, tIconsSet);
 	end
 
 	return tChosen, tDebuffName;
@@ -489,6 +588,7 @@ function VUHDO_initDebuffs()
 	if (VUHDO_CONFIG == nil) then
 		VUHDO_CONFIG = VUHDO_GLOBAL["VUHDO_CONFIG"];
 	end
+	VUHDO_initDebuffTypeRanks();
 	for _, tDebuffName in pairs(VUHDO_CONFIG["CUSTOM_DEBUFF"]["STORED"]) do
 		VUHDO_CUSTOM_DEBUFF_LIST[tDebuffName] = {
 			VUHDO_CONFIG["CUSTOM_DEBUFF"]["STORED_SETTINGS"][tDebuffName]["isColor"],
