@@ -1,12 +1,12 @@
 -- Options > Debuffs > Types: which debuff types to track, and which one wins.
 
 local VUHDO_TYPE_ROWS = {
-	["CUSTOM"] = { "Custom", VUHDO_I18N_CUSTOM, VUHDO_DEBUFF_TYPE_CUSTOM },
-	["MAGIC"] = { "Magic", VUHDO_I18N_MAGIC, VUHDO_DEBUFF_TYPE_MAGIC },
-	["CURSE"] = { "Curse", VUHDO_I18N_CURSE, VUHDO_DEBUFF_TYPE_CURSE },
-	["POISON"] = { "Poison", VUHDO_I18N_POISON, VUHDO_DEBUFF_TYPE_POISON },
-	["DISEASE"] = { "Disease", VUHDO_I18N_DISEASE, VUHDO_DEBUFF_TYPE_DISEASE },
-	["OTHER"] = { "Other", VUHDO_I18N_DEBUFF_OTHER, nil },
+	["CUSTOM"] = { "Custom", VUHDO_I18N_CUSTOM },
+	["MAGIC"] = { "Magic", VUHDO_I18N_MAGIC },
+	["CURSE"] = { "Curse", VUHDO_I18N_CURSE },
+	["POISON"] = { "Poison", VUHDO_I18N_POISON },
+	["DISEASE"] = { "Disease", VUHDO_I18N_DISEASE },
+	["OTHER"] = { "Other", VUHDO_I18N_DEBUFF_OTHER },
 };
 
 local VUHDO_FIRST_ROW_Y = -32;
@@ -19,7 +19,6 @@ function VUHDO_debuffTypeRowOnLoad(aRow, aKind)
 	local tName = aRow:GetName();
 	local tInfo = VUHDO_TYPE_ROWS[aKind];
 	local tTrackButton = VUHDO_GLOBAL[tName .. "TrackCheckButton"];
-	local tSwatch = VUHDO_GLOBAL[tName .. "ColorTexture"];
 
 	aRow["kind"] = aKind;
 	VUHDO_GLOBAL[tName .. "NameLabelLabel"]:SetText(tInfo[2]);
@@ -33,14 +32,6 @@ function VUHDO_debuffTypeRowOnLoad(aRow, aKind)
 		else
 			VUHDO_lnfSetTooltip(tTrackButton, VUHDO_I18N_TT_DEBUFF_TRACK);
 		end
-	end
-
-	if (tInfo[3] ~= nil) then
-		VUHDO_lnfSetModel(tSwatch, "VUHDO_PANEL_SETUP.BAR_COLORS.DEBUFF" .. tInfo[3]);
-		VUHDO_lnfInitColorSwatch(tSwatch, VUHDO_I18N_DEBUFF_COLOR, tInfo[2]);
-		VUHDO_lnfSetTooltip(tSwatch, VUHDO_I18N_TT_DEBUFF_COLOR);
-	else
-		tSwatch:Hide();
 	end
 end
 

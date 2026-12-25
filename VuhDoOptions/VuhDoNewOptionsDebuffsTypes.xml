@@ -17,12 +17,9 @@
 			<CheckButton name="$parentTrackCheckButton" text="VUHDO_I18N_DEBUFF_TRACK" inherits="VuhDoCheckButtonTemplate">
 				<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="100" y="0" /></Offset></Anchor></Anchors>
 			</CheckButton>
-			<Frame name="$parentColorTexture" inherits="VuhDoContextColorSwatchTexture">
-				<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="215" y="0" /></Offset></Anchor></Anchors>
-			</Frame>
 			<Button name="$parentUpButton" enableMouse="true">
 				<Size><AbsDimension x="32" y="32" /></Size>
-				<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="335" y="0" /></Offset></Anchor></Anchors>
+				<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="225" y="0" /></Offset></Anchor></Anchors>
 				<NormalTexture name="$parentNormalTexture" file="Interface\AddOns\VuhDoOptions\Images\button_up_32_32" />
 				<Scripts>
 					<OnClick>VUHDO_debuffTypeMoveClicked(self:GetParent(), -1);</OnClick>
@@ -30,7 +27,7 @@
 			</Button>
 			<Button name="$parentDownButton" enableMouse="true">
 				<Size><AbsDimension x="32" y="32" /></Size>
-				<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="375" y="0" /></Offset></Anchor></Anchors>
+				<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="265" y="0" /></Offset></Anchor></Anchors>
 				<NormalTexture name="$parentNormalTexture" file="Interface\AddOns\VuhDoOptions\Images\button_combo_32_32" />
 				<Scripts>
 					<OnClick>VUHDO_debuffTypeMoveClicked(self:GetParent(), 1);</OnClick>

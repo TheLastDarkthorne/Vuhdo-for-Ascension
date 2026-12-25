@@ -1141,8 +1141,6 @@ VUHDO_I18N_DEBUFF_TRACK = "Track";
 VUHDO_I18N_TT_DEBUFF_TRACK = "Colors the bar and shows an icon for debuffs of this type.";
 VUHDO_I18N_DEBUFF_OTHER = "Other";
 VUHDO_I18N_TT_DEBUFF_OTHER = "Shows an icon for debuffs without any type. These don't color the bar.";
-VUHDO_I18N_DEBUFF_COLOR = "Color";
-VUHDO_I18N_TT_DEBUFF_COLOR = "Bar and text color for this type. The same setting as under Colors.";
 
 -- Custom buffs
 VUHDO_I18N_CUSTOM_BUFFS_TAB = "Custom";
