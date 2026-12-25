@@ -1,4 +1,4 @@
-Vuhdo for Conquest of Azeroth (unreleased)
+Vuhdo for Conquest of Azeroth version 3.4.0 - By TheLastDarkthorne
 
 New:
 -- Debuffs > Types: tick the debuff types to track (magic, curse, poison, disease, other) and

@@ -1,7 +1,7 @@
 ## Interface: 30300
 ## Title: VuhDo for Ascension - Options
 ## Author: Iza@Gilneas, modded by Szyler
-## Version: 3.3.0
+## Version: 3.4.0
 ## Notes: Needed to configure all options in VuhDo for Ascension
 ## SavedVariables: VUHDO_OPTIONS_SETTINGS
 ## DefaultState: Enabled
