@@ -57,6 +57,26 @@
   					</Scripts>
           </CheckButton>
 
+          <CheckButton name="$parentTypesRadioButton" text="VUHDO_I18N_DEBUFF_TYPES" inherits="VuhDoRadioButtonTemplate">
+            <Anchors>
+              <Anchor point="TOPLEFT">
+                <Offset>
+                  <AbsDimension x="3" y="-79" />
+                </Offset>
+              </Anchor>
+            </Anchors>
+						<Scripts>
+					    <OnClick>
+					    	VUHDO_newOptionsDebuffsTypesClicked(self);
+					    	VUHDO_lnfRadioButtonClicked(self);
+					    </OnClick>
+					    <OnLoad>
+					    	VUHDO_lnfCheckButtonOnLoad(self);
+					    	VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT_DEBUFF_TYPES);
+					    </OnLoad>
+  					</Scripts>
+          </CheckButton>
+
         </Frames>
       </Frame>
 
@@ -75,6 +95,8 @@
         	<Frame name="VuhDoNewOptionsDebuffsStandard" setAllPoints="true" inherits="VuhDoNewOptionsDebuffsStandardTemplate">
         	</Frame>
         	<Frame name="VuhDoNewOptionsDebuffsCustom" hidden="true" setAllPoints="true" inherits="VuhDoNewOptionsDebuffsCustomTemplate">
+        	</Frame>
+        	<Frame name="VuhDoNewOptionsDebuffsTypes" hidden="true" setAllPoints="true" inherits="VuhDoNewOptionsDebuffsTypesTemplate">
         	</Frame>
         </Frames>
       </Frame>

@@ -1130,6 +1130,20 @@ VUHDO_I18N_TT_ABSORB = "Shows shields (absorbs) on the health bar. Needs a clien
 VUHDO_I18N_TT_ABSORB_OVERLAY = "Lays the part of a shield that is bigger than the missing health over the health bar, so you see the size of the shield at full health too. When off, a thin marker at the end of the bar shows it.";
 VUHDO_I18N_TT_ABSORB_COLOR = "Color of the absorb bar. A bouquet set for the Absorb Bar indicator overrides it.";
 
+-- Debuff types
+VUHDO_I18N_DEBUFF_TYPES = "Types";
+VUHDO_I18N_TT_DEBUFF_TYPES = "Choose which debuff types to track, and which one comes first.";
+VUHDO_I18N_DEBUFF_SELECT = "Choose types";
+VUHDO_I18N_TT_DEBUFF_SELECT = "Tracks the types you tick below instead of the ones VuhDo knows your class can remove. Show all on the Standard tab has no effect while this is on. Debuffs must be enabled there.";
+VUHDO_I18N_DEBUFF_SELECT_HINT = "Shows only the types you tick. The highest one a player has colors the bar, and its icon comes first.";
+VUHDO_I18N_DEBUFF_TYPES_TITLE = "Tracked types, highest priority first";
+VUHDO_I18N_DEBUFF_TRACK = "Track";
+VUHDO_I18N_TT_DEBUFF_TRACK = "Colors the bar and shows an icon for debuffs of this type.";
+VUHDO_I18N_DEBUFF_OTHER = "Other";
+VUHDO_I18N_TT_DEBUFF_OTHER = "Shows an icon for debuffs without any type. These don't color the bar.";
+VUHDO_I18N_DEBUFF_COLOR = "Color";
+VUHDO_I18N_TT_DEBUFF_COLOR = "Bar and text color for this type. The same setting as under Colors.";
+
 -- Custom buffs
 VUHDO_I18N_CUSTOM_BUFFS_TAB = "Custom";
 VUHDO_I18N_TT_CUSTOM_BUFFS_TAB = "Add your own buffs to track, by spell name or spell ID.";

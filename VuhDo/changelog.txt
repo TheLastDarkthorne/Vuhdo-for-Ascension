@@ -1,3 +1,16 @@
+Vuhdo for Conquest of Azeroth (unreleased)
+
+New:
+-- Debuffs > Types: tick the debuff types to track (magic, curse, poison, disease, other) and
+   put them in order. The highest one a player has colors the bar, and debuff icons follow the same
+   order. For classes whose removable debuffs VuhDo doesn't know, this replaces "Show all".
+
+Bugfixes:
+-- Debuffs no longer cause an error on clients without the Conquest of Azeroth crowd control data,
+   such as stock WotLK clients.
+
+--------------------------------------------------------------
+
 Vuhdo for Conquest of Azeroth version 3.3.0 - By TheLastDarkthorne
 
 New:

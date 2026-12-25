@@ -55,6 +55,7 @@ VuhDoNewOptionsBuffsColors.xml
 VuhDoNewOptionsDebuffs.xml
 VuhDoNewOptionsDebuffsStandard.xml
 VuhDoNewOptionsDebuffsCustom.xml
+VuhDoNewOptionsDebuffsTypes.xml
 VuhDoNewOptionsTools.xml
 VuhDoNewOptionsToolsReset.xml
 VuhDoNewOptionsToolsSkins.xml

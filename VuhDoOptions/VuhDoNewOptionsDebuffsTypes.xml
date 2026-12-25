@@ -1,0 +1,110 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+	<Script file="VuhDoNewOptionsDebuffsTypes.lua" />
+
+	<Frame name="VuhDoDebuffTypeRowTemplate" virtual="true">
+		<Size><AbsDimension x="410" y="32" /></Size>
+		<Frames>
+			<Frame name="$parentNameLabel" inherits="VuhDoLabelFrameTemplate">
+				<Size><AbsDimension x="90" y="32" /></Size>
+				<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="0" y="0" /></Offset></Anchor></Anchors>
+				<Layers>
+					<Layer>
+						<FontString name="$parentLabel" setAllPoints="true" justifyH="LEFT" inherits="VuDoDefaultFontTemplate" />
+					</Layer>
+				</Layers>
+			</Frame>
+			<CheckButton name="$parentTrackCheckButton" text="VUHDO_I18N_DEBUFF_TRACK" inherits="VuhDoCheckButtonTemplate">
+				<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="100" y="0" /></Offset></Anchor></Anchors>
+			</CheckButton>
+			<Frame name="$parentColorTexture" inherits="VuhDoContextColorSwatchTexture">
+				<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="215" y="0" /></Offset></Anchor></Anchors>
+			</Frame>
+			<Button name="$parentUpButton" enableMouse="true">
+				<Size><AbsDimension x="32" y="32" /></Size>
+				<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="335" y="0" /></Offset></Anchor></Anchors>
+				<NormalTexture name="$parentNormalTexture" file="Interface\AddOns\VuhDoOptions\Images\button_up_32_32" />
+				<Scripts>
+					<OnClick>VUHDO_debuffTypeMoveClicked(self:GetParent(), -1);</OnClick>
+				</Scripts>
+			</Button>
+			<Button name="$parentDownButton" enableMouse="true">
+				<Size><AbsDimension x="32" y="32" /></Size>
+				<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="375" y="0" /></Offset></Anchor></Anchors>
+				<NormalTexture name="$parentNormalTexture" file="Interface\AddOns\VuhDoOptions\Images\button_combo_32_32" />
+				<Scripts>
+					<OnClick>VUHDO_debuffTypeMoveClicked(self:GetParent(), 1);</OnClick>
+				</Scripts>
+			</Button>
+		</Frames>
+	</Frame>
+
+	<Frame name="VuhDoNewOptionsDebuffsTypesTemplate" virtual="true">
+		<Frames>
+
+			<Frame name="$parentModePanel" inherits="VuhDoPanelTemplate">
+				<Size><AbsDimension x="440" y="62" /></Size>
+				<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="35" y="-20" /></Offset></Anchor></Anchors>
+				<Frames>
+					<CheckButton name="$parentSelectCheckButton" text="VUHDO_I18N_DEBUFF_SELECT" inherits="VuhDoCheckButtonTemplate">
+						<Size><AbsDimension x="130" y="32" /></Size>
+						<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="13" y="-15" /></Offset></Anchor></Anchors>
+						<Scripts>
+							<OnLoad>
+								VUHDO_lnfSetModel(self, "VUHDO_CONFIG.DETECT_DEBUFFS_SELECT");
+								VUHDO_lnfSetTooltip(self, VUHDO_I18N_TT_DEBUFF_SELECT);
+							</OnLoad>
+						</Scripts>
+					</CheckButton>
+					<Frame name="$parentHintLabel" inherits="VuhDoLabelFrameTemplate">
+						<Size><AbsDimension x="275" y="46" /></Size>
+						<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="155" y="-8" /></Offset></Anchor></Anchors>
+						<Layers>
+							<Layer>
+								<FontString name="$parentLabel" text="VUHDO_I18N_DEBUFF_SELECT_HINT" setAllPoints="true" justifyH="LEFT" inherits="VuDoDefaultFontTemplate" />
+							</Layer>
+						</Layers>
+					</Frame>
+				</Frames>
+			</Frame>
+
+			<Frame name="$parentListPanel" inherits="VuhDoPanelTemplate">
+				<Size><AbsDimension x="440" y="249" /></Size>
+				<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="35" y="-88" /></Offset></Anchor></Anchors>
+				<Frames>
+					<Frame name="$parentTitleLabel" inherits="VuhDoLabelFrameTemplate">
+						<Size><AbsDimension x="400" y="18" /></Size>
+						<Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="13" y="-7" /></Offset></Anchor></Anchors>
+						<Layers>
+							<Layer>
+								<FontString name="$parentLabel" text="VUHDO_I18N_DEBUFF_TYPES_TITLE" setAllPoints="true" justifyH="LEFT" inherits="VuDoDefaultTitleFontTemplate" />
+							</Layer>
+						</Layers>
+					</Frame>
+					<Frame name="$parentCustomRow" inherits="VuhDoDebuffTypeRowTemplate">
+						<Scripts><OnLoad>VUHDO_debuffTypeRowOnLoad(self, "CUSTOM");</OnLoad></Scripts>
+					</Frame>
+					<Frame name="$parentMagicRow" inherits="VuhDoDebuffTypeRowTemplate">
+						<Scripts><OnLoad>VUHDO_debuffTypeRowOnLoad(self, "MAGIC");</OnLoad></Scripts>
+					</Frame>
+					<Frame name="$parentCurseRow" inherits="VuhDoDebuffTypeRowTemplate">
+						<Scripts><OnLoad>VUHDO_debuffTypeRowOnLoad(self, "CURSE");</OnLoad></Scripts>
+					</Frame>
+					<Frame name="$parentPoisonRow" inherits="VuhDoDebuffTypeRowTemplate">
+						<Scripts><OnLoad>VUHDO_debuffTypeRowOnLoad(self, "POISON");</OnLoad></Scripts>
+					</Frame>
+					<Frame name="$parentDiseaseRow" inherits="VuhDoDebuffTypeRowTemplate">
+						<Scripts><OnLoad>VUHDO_debuffTypeRowOnLoad(self, "DISEASE");</OnLoad></Scripts>
+					</Frame>
+					<Frame name="$parentOtherRow" inherits="VuhDoDebuffTypeRowTemplate">
+						<Scripts><OnLoad>VUHDO_debuffTypeRowOnLoad(self, "OTHER");</OnLoad></Scripts>
+					</Frame>
+				</Frames>
+				<Scripts>
+					<OnShow>VUHDO_debuffTypesLayout();</OnShow>
+				</Scripts>
+			</Frame>
+
+		</Frames>
+	</Frame>
+</Ui>

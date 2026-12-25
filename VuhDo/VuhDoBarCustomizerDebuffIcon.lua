@@ -232,6 +232,96 @@ end
 
 
 --
+local function VUHDO_isRankedHigher(aDebuff, anotherDebuff)
+	if (aDebuff[5] ~= anotherDebuff[5]) then
+		return aDebuff[5] < anotherDebuff[5];
+	end
+	return aDebuff[6] < anotherDebuff[6];
+end
+
+
+
+-- Shows the debuffs by rank, highest in the first slot. An icon that only changes its slot keeps its
+-- timestamp, so it isn't animated again.
+-- someDebuffs: name => 1 = icon, 2 = expiration time, 3 = stacks, 5 = rank, 6 = position among the auras
+local tSorted = { };
+local tShown = { };
+local tIcons4, tEntry, tOldEntry, tDebuff4;
+local tAllButtons4, tButton4, tSlot4;
+local tIsNew;
+function VUHDO_setRankedDebuffIcons(aUnit, someDebuffs)
+	tIcons4 = VUHDO_DEBUFF_ICONS[aUnit];
+	if (next(someDebuffs) == nil and (tIcons4 == nil or next(tIcons4) == nil)) then
+		return;
+	end
+
+	if (tIcons4 == nil) then
+		tIcons4 = { };
+		VUHDO_DEBUFF_ICONS[aUnit] = tIcons4;
+	end
+
+	sScale = VUHDO_CONFIG["CUSTOM_DEBUFF"]["scale"];
+	sMaxIcons = VUHDO_CONFIG["CUSTOM_DEBUFF"]["max_num"];
+
+	twipe(tSorted);
+	for tName, tDebuff in pairs(someDebuffs) do
+		tDebuff[7] = tName;
+		tinsert(tSorted, tDebuff);
+	end
+	table.sort(tSorted, VUHDO_isRankedHigher);
+
+	twipe(tShown);
+	for _, tShownEntry in pairs(tIcons4) do
+		tShown[tShownEntry[3]] = tShownEntry;
+	end
+
+	tAllButtons4 = VUHDO_getUnitButtons(aUnit) or { };
+	tIsNew = false;
+
+	for tSlot4 = 1, 5 do
+		tOldEntry = tIcons4[tSlot4];
+		tDebuff4 = tSlot4 <= sMaxIcons and tSorted[tSlot4] or nil;
+
+		if (tDebuff4 == nil) then
+			if (tOldEntry ~= nil) then
+				tIcons4[tSlot4] = nil;
+				for _, tButton4 in pairs(tAllButtons4) do
+					VUHDO_getBarIconFrame(tButton4, tSlot4 + 39):Hide();
+				end
+			end
+		else
+			tEntry = tShown[tDebuff4[7]];
+			if (tEntry == nil) then
+				tEntry = { tDebuff4[1], -1, tDebuff4[7], tDebuff4[2], tDebuff4[3] };
+				tIsNew = true;
+			else
+				tEntry[1], tEntry[4], tEntry[5] = tDebuff4[1], tDebuff4[2], tDebuff4[3];
+			end
+
+			if (tEntry ~= tOldEntry) then
+				tIcons4[tSlot4] = tEntry;
+				for _, tButton4 in pairs(tAllButtons4) do
+					VUHDO_getBarIconTimer(tButton4, tSlot4 + 39):SetText("");
+					VUHDO_getBarIconCounter(tButton4, tSlot4 + 39):SetText("");
+					VUHDO_getBarIconName(tButton4, tSlot4 + 39):SetText("");
+
+					if (tEntry[2] >= 0) then -- new icons are set up by the next animation step
+						VUHDO_getBarIcon(tButton4, tSlot4 + 39):SetTexture(tEntry[1]);
+						VUHDO_getBarIconFrame(tButton4, tSlot4 + 39):SetScale(0.7 * sScale);
+						VUHDO_getBarIconFrame(tButton4, tSlot4 + 39):Show();
+					end
+				end
+			end
+		end
+	end
+
+	if (tIsNew) then
+		VUHDO_updateHealthBarsFor(aUnit, VUHDO_UPDATE_RANGE);
+	end
+end
+
+
+--
 local tAllButtons3, tCnt3, tButton3;
 function VUHDO_removeAllDebuffIcons(aUnit)
 	tAllButtons3 = VUHDO_getUnitButtons(aUnit);
